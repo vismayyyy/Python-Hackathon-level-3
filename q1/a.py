@@ -1,6 +1,7 @@
 """Part A: Student Management."""
 
-from common import ask_text, ask_integer, show_records, choose
+import re
+from common import ask_text, show_records, choose
 
 def find_student(students, student_id):
     for student in students:
@@ -10,11 +11,30 @@ def find_student(students, student_id):
 
 
 def student_details():
+    name = ask_text("Name: ")
+    while True:
+        department = ask_text("Department: ")
+        if re.search(r"^[A-Za-z]+( +[A-Za-z]+)*$", department):
+            break
+        print("Department must contain only letters and spaces.")
+
+    while True:
+        year = ask_text("Year (4 digits): ")
+        if re.search(r"^[0-9]{4}$", year):
+            break
+        print("Year must contain exactly 4 digits.")
+
+    while True:
+        contact = ask_text("Contact number (10 digits): ")
+        if re.search(r"^[1-9][0-9]{9}$", contact):
+            break
+        print("Contact must be 10 digits and cannot start with 0.")
+
     return {
-        "name": ask_text("Name: "),
-        "department": ask_text("Department: "),
-        "year": str(ask_integer("Year: ")),
-        "contact": ask_text("Contact number: ")
+        "name": name,
+        "department": department,
+        "year": year,
+        "contact": contact
     }
 
 
