@@ -1,54 +1,4 @@
-import csv
-import json
 import re
-
-
-def read_json(filename, default):
-    try:
-        with open(filename, "r", encoding="utf-8") as file:
-            return json.load(file)
-    except FileNotFoundError:
-        return default
-
-
-def write_json(filename, data):
-    with open(filename, "w", encoding="utf-8") as file:
-        json.dump(data, file, indent=4)
-
-
-def read_csv(filename, fields):
-    records = []
-    try:
-        with open(filename, "r", encoding="utf-8", newline="") as file:
-            reader = csv.reader(file)
-            first = True
-            for row in reader:
-                if first:
-                    if row != fields:
-                        raise ValueError("Unexpected columns in " + filename)
-                    first = False
-                elif row:
-                    if len(row) != len(fields):
-                        raise ValueError("Invalid row in " + filename)
-                    record = {}
-                    for i in range(len(fields)):
-                        record[fields[i]] = row[i]
-                    records.append(record)
-    except FileNotFoundError:
-        return []
-    return records
-
-
-def write_csv(filename, fields, records):
-    with open(filename, "w", encoding="utf-8", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow(fields)
-        for record in records:
-            row = []
-            for field in fields:
-                row.append(record[field])
-            writer.writerow(row)
-
 
 def ask_text(prompt):
     while True:
@@ -116,4 +66,5 @@ def show_records(records):
         print("No records found.")
     for record in records:
         print(record)
+
 

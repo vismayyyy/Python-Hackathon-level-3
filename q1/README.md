@@ -1,8 +1,17 @@
-# q1 SmartCampus
+# SmartCampus
 
 From this folder run `python main.py`.
 
-Add students first, then record attendance and subject marks. Use Academic analytics or Generate text report to view the results.
+The main menu opens the four parts.
+
+- `a.py` manages students.
+- `b.py` records attendance and shows attendance history.
+- `c.py` records marks and displays academic analytics.
+- `d.py` loads and saves records and generates the text report.
+
+`main.py` runs the menu. `common.py` contains shared input and display helpers.
+
+Add students first, then record attendance and subject marks. Use Part D to generate the text report.
 
 Data files: students.csv, attendance.json, results.csv and academic_report.txt.
 
