@@ -1,0 +1,2 @@
+id,name,season,area,expected,actual,price
+1,wheat,rainy,2.0,200.0,196.0,20.0
